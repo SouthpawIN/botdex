@@ -1,0 +1,19 @@
+[Unit]
+Description=Hermes VA hub (whisper + hermes + piper voice backend for the pet)
+After=network-online.target
+
+[Service]
+Type=simple
+# Binds loopback by default. To reach it from a phone on your tailnet, append an
+# extra --host flag with your own tailscale address, e.g.
+#   ExecStart=/usr/bin/python3 %h/.hermes/va/va_hub.py --port 8788 --host 127.0.0.1 --host 100.x.y.z
+ExecStart=/usr/bin/python3 %h/.hermes/va/va_hub.py --port 8788 --host 127.0.0.1
+Restart=always
+RestartSec=3
+Nice=5
+Environment=HOME=%h
+# Put the directory holding your `hermes` binary on PATH:
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=default.target

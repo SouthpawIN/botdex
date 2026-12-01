@@ -1,0 +1,22 @@
+# toolchain and build artifacts (recreate with scripts/setup-toolchain.sh)
+jdk-*/
+sdk/
+whisper.cpp/
+piper/
+*.onnx
+*.onnx.json
+ggml-*.bin
+build/
+*.apk
+*.keystore
+*.keystore.pass
+shots/
+
+# local noise
+*.log
+*.wav
+__pycache__/
+*.idsig
+*.tgz
+*.zip
+.publish-grant
